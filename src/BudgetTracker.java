@@ -122,3 +122,23 @@ public class BudgetTracker {
 
                     System.out.print("Amount: PHP ");
                     double expense = sc.nextDouble();
+
+                    if (expense <= 0) {
+                        System.out.println("Invalid amount!");
+                        break;
+                    }
+
+                    expenses[period - 1] += expense;
+
+                    records.add(periods[period - 1] + " | " +
+                            type + " | " + description + " | " +
+                            date + " | PHP " + expense);
+
+                    System.out.println("Expense added!");
+                    break;
+
+                case 3:
+                    System.out.println("\n===== EXPENSE RECORDS =====");
+
+                    if (records.isEmpty())
+                        System.out.println("No expenses recorded.");

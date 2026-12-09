@@ -51,3 +51,23 @@ public class BudgetTracker {
                 sc.close();
                 return;
             }
+
+        Budget budget = new Budget(amount);
+        int choice;
+
+        do {
+            System.out.println("\n===== MAIN MENU =====");
+            System.out.println("1. Dashboard");
+            System.out.println("2. Add Expense");
+            System.out.println("3. View Expenses");
+            System.out.println("4. Semester Report");
+            System.out.println("5. Exit");
+            System.out.print("Choose: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                case 4:
+                    double total = 0;

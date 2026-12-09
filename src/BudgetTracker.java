@@ -141,3 +141,74 @@ public class BudgetTracker {
                 case 1:
                     student.dashboard();
                     break;
+
+                case 2:
+                    System.out.println("\nChoose Grading Period:");
+
+                    for (Period p : Period.values())
+                        System.out.println((p.ordinal() + 1) + ". " + p);
+
+                    System.out.print("Choose: ");
+                    int period = (int) readNumber(sc);
+
+                    if (period < 1 || period > 4) {
+                        System.out.println("Invalid period!");
+                        break;
+                    }
+
+                    System.out.print("Expense Type: ");
+                    String type = sc.nextLine();
+
+                    System.out.print("Description: ");
+                    String description = sc.nextLine();
+
+                    System.out.print("Date: ");
+                    String date = sc.nextLine();
+
+                    System.out.print("Amount: PHP ");
+                    double expense = readNumber(sc);
+
+                    if (expense <= 0) {
+                        System.out.println("Invalid amount!");
+                        break;
+                    }
+
+                    student.addExpense(period - 1, expense,
+                            type + " | " + description + " | " + date);
+
+                    System.out.println("Expense added!");
+                    break;
+
+                case 3:
+                    student.showExpenses();
+                    break;
+
+                case 4:
+                    System.out.println("\n===== SEMESTER REPORT =====");
+                    System.out.println("User: " + user);
+                    System.out.println("Semester: " + semester);
+                    student.dashboard();
+                    break;
+
+                case 5:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+
+    
+    static double readNumber(Scanner sc) {
+        try {
+            return Double.parseDouble(sc.nextLine());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+}

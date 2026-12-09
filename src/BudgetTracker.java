@@ -87,3 +87,23 @@ public class BudgetTracker {
                         System.out.printf("Remaining: PHP %.2f%n",
                                 budget.getAmount() / 4 - expenses[i]);
                     }
+
+                    System.out.printf("\nTotal Budget: PHP %.2f%n",
+                            budget.getAmount());
+                    System.out.printf("Total Expenses: PHP %.2f%n", total);
+                    System.out.printf("Remaining: PHP %.2f%n",
+                            budget.getAmount() - total);
+                    break;
+
+                case 2:
+                    System.out.println("\nChoose Grading Period:");
+
+                    for (int i = 0; i < 4; i++)
+                        System.out.println((i + 1) + ". " + periods[i]);
+
+                    System.out.print("Choose: ");
+                    int period = sc.nextInt();
+
+                    if (period < 1 || period > 4) {
+                        System.out.println("Invalid period!");
+                        break;

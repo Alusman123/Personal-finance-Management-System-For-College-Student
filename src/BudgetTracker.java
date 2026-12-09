@@ -33,4 +33,21 @@ public class BudgetTracker {
 
         System.out.print("6-digit PIN: ");
         String pin = sc.nextLine();
+        
+            if (!pin.matches("[0-9]{6}")) {
+                System.out.println("Invalid PIN!");
+                sc.close();
+                return;
+            }
     
+            System.out.print("Semester (1st/2nd): ");
+            String semester = sc.nextLine();
+    
+            System.out.print("Semester Budget: PHP ");
+            double amount = sc.nextDouble();
+    
+            if (amount <= 0) {
+                System.out.println("Invalid budget!");
+                sc.close();
+                return;
+            }

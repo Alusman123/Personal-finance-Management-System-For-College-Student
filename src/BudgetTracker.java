@@ -71,3 +71,19 @@ public class BudgetTracker {
                 case 1:
                 case 4:
                     double total = 0;
+
+                    System.out.println("\n===== DASHBOARD =====");
+                    System.out.println("User: " + user);
+                    System.out.println("Semester: " + semester);
+
+                    for (int i = 0; i < 4; i++) {
+                        total += expenses[i];
+
+                        System.out.println("\n" + periods[i]);
+                        System.out.printf("Budget: PHP %.2f%n",
+                                budget.getAmount() / 4);
+                        System.out.printf("Expenses: PHP %.2f%n",
+                                expenses[i]);
+                        System.out.printf("Remaining: PHP %.2f%n",
+                                budget.getAmount() / 4 - expenses[i]);
+                    }

@@ -142,3 +142,21 @@ public class BudgetTracker {
 
                     if (records.isEmpty())
                         System.out.println("No expenses recorded.");
+
+                    for (String record : records)
+                        System.out.println(record);
+                    break;
+
+                case 5:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}

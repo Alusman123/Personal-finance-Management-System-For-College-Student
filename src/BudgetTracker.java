@@ -107,3 +107,18 @@ public class BudgetTracker {
                     if (period < 1 || period > 4) {
                         System.out.println("Invalid period!");
                         break;
+                                            }
+
+                    sc.nextLine();
+
+                    System.out.print("Expense Type: ");
+                    String type = sc.nextLine();
+
+                    System.out.print("Description: ");
+                    String description = sc.nextLine();
+
+                    System.out.print("Date: ");
+                    String date = sc.nextLine();
+
+                    System.out.print("Amount: PHP ");
+                    double expense = sc.nextDouble();

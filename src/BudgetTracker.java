@@ -70,3 +70,74 @@ class StudentBudget extends Budget implements Display {
             System.out.printf("Remaining: PHP %.2f%n",
                               budget - expenses[i]);
         }
+        System.out.printf("\nTotal Budget: PHP %.2f%n", getAmount());
+        System.out.printf("Total Expenses: PHP %.2f%n", total);
+        System.out.printf("Remaining: PHP %.2f%n",
+                          getAmount() - total);
+    }
+
+    
+    void showExpenses() {
+        System.out.println("\n===== EXPENSE RECORDS =====");
+
+        if (records.isEmpty())
+            System.out.println("No expenses recorded.");
+
+        for (String record : records)
+            System.out.println(record);
+    }
+}
+
+public class BudgetTracker {
+
+    
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("=== PERSONAL FINANCE MANAGER ===");
+
+        System.out.print("User: ");
+        String user = sc.nextLine();
+
+        System.out.print("6-digit PIN: ");
+        String pin = sc.nextLine();
+
+        if (!pin.matches("[0-9]{6}")) {
+            System.out.println("Invalid PIN!");
+            sc.close();
+            return;
+        }
+
+        System.out.print("Semester (1st/2nd): ");
+        String semester = sc.nextLine();
+
+        System.out.print("Semester Budget: PHP ");
+        double amount = readNumber(sc);
+
+        if (amount <= 0) {
+            System.out.println("Invalid budget!");
+            sc.close();
+            return;
+        }
+
+        StudentBudget student = new StudentBudget(amount);
+
+        int choice;
+
+        do {
+            System.out.println("\n===== MAIN MENU =====");
+            System.out.println("1. Dashboard");
+            System.out.println("2. Add Expense");
+            System.out.println("3. View Expenses");
+            System.out.println("4. Semester Report");
+            System.out.println("5. Exit");
+            System.out.print("Choose: ");
+
+            choice = (int) readNumber(sc);
+
+            switch (choice) {
+
+                case 1:
+                    student.dashboard();
+                    break;
